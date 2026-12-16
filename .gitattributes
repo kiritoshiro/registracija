@@ -4,6 +4,7 @@
 /docs export-ignore
 /.lychee.toml export-ignore
 /.gitattributes export-ignore
+/.wp-env.override.json export-ignore
 # Build tooling for the minified assets: development only, not in the ZIP.
 /package.json export-ignore
 /package-lock.json export-ignore

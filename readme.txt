@@ -1,7 +1,7 @@
 === Knygos įgarsinimo registracija ===
 Contributors: custom
 Requires at least: 6.2
-Requires PHP: 7.4
+Requires PHP: 8.4
 Stable tag: 2.5.2
 
 Vienkartinei Elenos Vait knygos „Marijos Sūnaus gyvenimas“ skyrių įgarsinimo registracijai skirtas WordPress įskiepis.
