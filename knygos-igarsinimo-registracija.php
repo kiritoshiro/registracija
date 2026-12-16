@@ -5,7 +5,7 @@
  * Version: 2.5.2
  * Author: Lithuania Conference
  * Requires at least: 6.2
- * Requires PHP: 7.4
+ * Requires PHP: 8.4
  * Update URI: https://github.com/kiritoshiro/registracija
  * Text Domain: knygos-igarsinimo-registracija
  */
@@ -186,7 +186,7 @@ final class KIR_Plugin {
                 'url'           => $release['html_url'],
                 'package'      => $release['zipball_url'],
                 'requires'     => '6.2',
-                'requires_php' => '7.4',
+                'requires_php' => '8.4',
             );
         } elseif ( isset( $transient->response[ $plugin_file ] ) ) {
             unset( $transient->response[ $plugin_file ] );
@@ -212,7 +212,7 @@ final class KIR_Plugin {
             'author'        => 'Lithuania Conference',
             'homepage'      => 'https://github.com/' . self::GITHUB_REPOSITORY,
             'requires'      => '6.2',
-            'requires_php'  => '7.4',
+            'requires_php'  => '8.4',
             'last_updated'  => $release['published_at'],
             'download_link' => $release['zipball_url'],
             'sections'      => array(
