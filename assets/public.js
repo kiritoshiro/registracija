@@ -181,6 +181,9 @@
                 input.className = 'kir-chapter-checkbox';
                 input.name = 'chapters[]';
                 input.value = String(chapter.number);
+                input.addEventListener('change', function () {
+                    row.classList.toggle('is-selected', input.checked);
+                });
 
                 var selectText = document.createElement('span');
                 selectText.textContent = config.selectChapterLabel || 'Pasirinkti';
