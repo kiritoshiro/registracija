@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Knygos įgarsinimo registracija
  * Description: Bendruomenių narių registracija knygos skyrių įgarsinimui su rezervacijomis, administravimo lentele ir Excel eksportu.
- * Version: 2.5.1
+ * Version: 2.5.2
  * Author: Lithuania Conference
  * Requires at least: 6.2
  * Requires PHP: 7.4
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class KIR_Plugin {
-    const VERSION               = '2.5.1';
+    const VERSION               = '2.5.2';
     const DB_VERSION            = '1.8.0';
     const OPTION_TEXTS          = 'kir_texts';
     const OPTION_CONGREGATIONS  = 'kir_congregations';
@@ -916,15 +916,12 @@ final class KIR_Plugin {
     }
 
     private function congregation_label( $name, $chapters, $is_full, $texts ) {
-        $count = count( $chapters );
-        $range = $this->format_chapter_range( $chapters );
-        $label = sprintf( '%s (%d) — sk. %s', $name, $count, $range );
-
+        // Užpildytai bendruomenei skyrių numeriai nebereikalingi: trumpesnė eilutė mažiau blaško.
         if ( $is_full ) {
-            $label .= ' — ' . $texts['full_suffix'];
+            return $name . ' — ' . $texts['full_suffix'];
         }
 
-        return $label;
+        return sprintf( '%s (%d) — sk. %s', $name, count( $chapters ), $this->format_chapter_range( $chapters ) );
     }
 
     private function format_chapter_range( $chapters ) {

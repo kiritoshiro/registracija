@@ -92,8 +92,7 @@
         Array.prototype.forEach.call(select.options, function (option) {
             if (option.value === congregation) {
                 option.disabled = true;
-                var base = option.getAttribute('data-base-label') || option.textContent;
-                option.textContent = base + ' — ' + (config.fullSuffix || 'visos vietos pasirinktos');
+                option.textContent = congregation + ' — ' + (config.fullSuffix || 'visos vietos pasirinktos');
             }
         });
     }
@@ -167,23 +166,32 @@
             var actions = document.createElement('div');
             actions.className = 'kir-chapter-actions';
 
-            var selectLabel = document.createElement('label');
-            selectLabel.className = 'kir-select-control';
+            if (chapter.reserved) {
+                // Užimtas skyrius neturi žymimojo langelio, kad neatrodytų pasirenkamas.
+                var reservedLabel = document.createElement('span');
+                reservedLabel.className = 'kir-reserved-label';
+                reservedLabel.textContent = config.reservedSuffix || 'jau pasirinktas';
+                actions.appendChild(reservedLabel);
+            } else {
+                var selectLabel = document.createElement('label');
+                selectLabel.className = 'kir-select-control';
 
-            var input = document.createElement('input');
-            input.type = 'checkbox';
-            input.className = 'kir-chapter-checkbox';
-            input.name = 'chapters[]';
-            input.value = String(chapter.number);
-            input.disabled = !!chapter.reserved;
+                var input = document.createElement('input');
+                input.type = 'checkbox';
+                input.className = 'kir-chapter-checkbox';
+                input.name = 'chapters[]';
+                input.value = String(chapter.number);
+                input.addEventListener('change', function () {
+                    row.classList.toggle('is-selected', input.checked);
+                });
 
-            var selectText = document.createElement('span');
-            selectText.textContent = chapter.reserved ? (config.reservedSuffix || 'jau pasirinktas') : (config.selectChapterLabel || 'Pasirinkti');
+                var selectText = document.createElement('span');
+                selectText.textContent = config.selectChapterLabel || 'Pasirinkti';
 
-            selectLabel.appendChild(input);
-            selectLabel.appendChild(selectText);
-
-            actions.appendChild(selectLabel);
+                selectLabel.appendChild(input);
+                selectLabel.appendChild(selectText);
+                actions.appendChild(selectLabel);
+            }
 
             row.appendChild(info);
             row.appendChild(actions);

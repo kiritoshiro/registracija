@@ -2,7 +2,7 @@
 Contributors: custom
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 
 Vienkartinei Elenos Vait knygos „Marijos Sūnaus gyvenimas“ skyrių įgarsinimo registracijai skirtas WordPress įskiepis.
 
@@ -27,6 +27,10 @@ Vienkartinei Elenos Vait knygos „Marijos Sūnaus gyvenimas“ skyrių įgarsin
 5. Išsaugokite nustatymus ir vieną kartą paleiskite esamų registracijų sinchronizaciją.
 
 Įskiepis į Google Sheets siunčia naujas registracijas, būsenų pakeitimus, atšaukimus ir administratoriaus atlaisvinimus. Jei Google endpoint laikinai nepasiekiamas, vietinė WordPress registracija vis tiek išsaugoma.
+
+== 2.5.2 ==
+- Registracijos formoje aiškiau atskirti laisvi ir jau pasirinkti skyriai: pasirinktas skyrius rodomas žema pilka eilute be žymimojo langelio, laisvas – balta eilute su žaliu kraštu, o pažymėtas – žaliame fone.
+- Bendruomenių sąraše užpildytos bendruomenės rodomos trumpiau (be skyrių numerių), o kur naršyklė leidžia – ir mažesniu šriftu pilkame fone.
 
 == 2.5.1 ==
 - Pataisyta Google Sheets sinchronizacija („Nežinomas Apps Script atsakymas“ nuo 2026-10-30). Apps Script į POST užklausą atsako peradresavimu į script.googleusercontent.com, o WordPress tą peradresavimą kartojo su POST, todėl Google grąžindavo 400. Dabar POST siunčiamas be automatinio peradresavimo, o rezultatas atsisiunčiamas GET užklausa tik iš Google domenų (script.googleusercontent.com, script.google.com, accounts.google.com) per WordPress saugų HTTP klientą; tokenas į GET užklausą ir į išsaugotą klaidos tekstą nepatenka. Atnaujinus vieną kartą paspauskite „Sinchronizuoti visas registracijas dabar“.
